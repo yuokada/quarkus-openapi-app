@@ -16,6 +16,13 @@
     <skipITs>true</skipITs>
     <surefire-plugin.version>3.2.5</surefire-plugin.version>
   </properties>
+
+  <parent>
+    <groupId>io.github.yuokada</groupId>
+    <artifactId>quarkus-server-application-base</artifactId>
+    <version>0.9</version>
+  </parent>
+
   <dependencyManagement>
     <dependencies>
       <dependency>
