@@ -13,6 +13,24 @@ You can run your application in dev mode that enables live coding using:
 
 > **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at http://localhost:8080/q/dev/.
 
+## Plain-text endpoints and configuration
+
+With the application running in dev mode:
+
+| Request | Response |
+| --- | --- |
+| `GET /hello` | `Hello from Quarkus REST` |
+| `GET /version` | The `application.version` configuration value, or `unknown` if unset |
+
+To override the version, start dev mode with:
+
+```sh
+APPLICATION_VERSION=local-example ./mvnw quarkus:dev
+```
+
+From another terminal, run `curl -fsS http://localhost:8080/version` to see
+`local-example`. Both endpoints return plain text and appear in `/q/openapi`.
+
 ## Packaging and running the application
 
 The application can be packaged using:
