@@ -6,7 +6,7 @@ OpenAPI YAML. It also contains a hand-written REST client for a separate mock
 service.
 
 Run the following commands from `examples/rest-client/`. The example targets
-Java 17, and its `mise` configuration selects Temurin 17.
+Java 17, and the repository's [mise.toml](../../mise.toml) selects Temurin 17.
 
 ## Build and test
 
