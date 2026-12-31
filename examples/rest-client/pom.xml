@@ -18,6 +18,7 @@
     <surefire-plugin.version>3.6.1</surefire-plugin.version>
     <instancio.version>5.6.0</instancio.version>
     <argLine/>
+    <jvm.args/>
     <rest-client.jvm-args/>
   </properties>
   <dependencyManagement>
@@ -57,7 +58,7 @@
           <version>${quarkus.platform.version}</version>
           <extensions>true</extensions>
           <configuration>
-            <jvmArgs>${rest-client.jvm-args}</jvmArgs>
+            <jvmArgs>${rest-client.jvm-args} ${jvm.args}</jvmArgs>
           </configuration>
           <executions>
             <execution>
