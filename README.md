@@ -53,7 +53,7 @@ JSON and returns `400`.
 
 The [REST client example](examples/rest-client/) contains a separate Quarkus
 server and a Maven client module that generates Java code from its OpenAPI
-definition. Its PostgreSQL setup applies to the example server.
+definition. Both modules can be built and tested without a database.
 
 ## Packaging and running the application
 

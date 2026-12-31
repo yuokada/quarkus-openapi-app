@@ -5,16 +5,24 @@ The client module generates a MicroProfile REST client from the server's
 OpenAPI YAML. It also contains a hand-written REST client for a separate mock
 service.
 
-Run the following commands from `examples/rest-client/` with Java 17.
+Run the following commands from `examples/rest-client/`. The example targets
+Java 17, and its `mise` configuration selects Temurin 17.
+
+## Build and test
+
+```sh
+./mvnw test
+./mvnw -B verify
+```
+
+The server uses in-memory sample data. The server tests exercise the HTTP API
+and OpenAPI endpoint, and the client tests start a local HTTP fixture. Both
+test suites use ephemeral ports and require no database, Docker, or external
+mock service.
 
 ## Run the server and regenerate the client
 
-Start a local PostgreSQL instance on port 5432. The server defaults to the
-database, user, and development password `postgres`.
-
 ```sh
-docker run --rm --name rest-client-example-postgres -d \
-  -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
 ./mvnw quarkus:dev -pl server
 ```
 
@@ -33,16 +41,19 @@ sources under `client/target/generated-sources/open-api/`. The generated
 client uses the server on port 8888 by default. Set `OPENAPI_URL` when calling
 Make if the schema is served from another URL.
 
-## Build and test
+## Run the packaged server
 
-Run `./mvnw -B verify` to build both modules, or
-`./mvnw -B package -pl server` to package only the server. Run the packaged
-server with `java -jar server/target/quarkus-app/quarkus-run.jar`.
+```sh
+./mvnw -B package -pl server
+java -jar server/target/quarkus-app/quarkus-run.jar
+```
 
-The client tests start a local HTTP fixture on an ephemeral port. They cover
-the hand-written client's JSON mapping and missing-resource response without
-calling the external mock. The hand-written client still defaults to the
-public JSON Server endpoint outside tests. Override its URL with
+On Java 24 or later, the Maven build applies the JVM option needed by JBoss
+Threads to tests and dev mode. When starting the packaged server directly
+with those JDKs, add `--add-opens=java.base/java.lang=ALL-UNNAMED` before `-jar`.
+
+The hand-written client defaults to the public JSON Server endpoint outside
+tests. Override its URL with
 `-Dquarkus.rest-client.my-json-server.url=<url>` when using another endpoint.
 
 To build a container image, pass `-Dquarkus.container-image.build=true`.
