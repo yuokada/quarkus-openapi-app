@@ -21,7 +21,7 @@ import org.eclipse.microprofile.openapi.annotations.security.SecuritySchemes;
       type = SecuritySchemeType.HTTP,
       scheme = "basic"),
   @SecurityScheme(
-      securitySchemeName = "jwt token",
+      securitySchemeName = "jwtBearer",
       type = SecuritySchemeType.HTTP,
       scheme = "bearer",
       bearerFormat = "jwt")

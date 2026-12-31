@@ -39,7 +39,7 @@ import org.jboss.resteasy.reactive.Separator;
       type = SecuritySchemeType.HTTP,
       scheme = "basic"),
   @SecurityScheme(
-      securitySchemeName = "jwt token",
+      securitySchemeName = "jwtBearer",
       type = SecuritySchemeType.APIKEY,
       in = SecuritySchemeIn.HEADER,
       scheme = "bearer",
@@ -65,7 +65,7 @@ public interface ExampleEndpointApi {
     })
     @SecurityRequirements({
         @SecurityRequirement(name = "basicAuth"),
-        @SecurityRequirement(name = "jwt token")
+        @SecurityRequirement(name = "jwtBearer")
     })
     Response listTeamRecord();
 

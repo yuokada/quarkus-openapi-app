@@ -30,7 +30,7 @@
         "type" : "http",
         "scheme" : "basic"
       },
-      "jwt token" : {
+      "jwtBearer" : {
         "type" : "http",
         "scheme" : "bearer",
         "bearerFormat" : "jwt"
@@ -216,7 +216,7 @@
         "security" : [ {
           "basicAuth" : [ ]
         }, {
-          "jwt token" : [ ]
+          "jwtBearer" : [ ]
         } ]
       }
     },

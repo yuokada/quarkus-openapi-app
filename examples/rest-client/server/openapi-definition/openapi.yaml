@@ -23,7 +23,7 @@ components:
     basicAuth:
       type: http
       scheme: basic
-    jwt token:
+    jwtBearer:
       type: http
       scheme: bearer
       bearerFormat: jwt
@@ -154,7 +154,7 @@ paths:
                   $ref: "#/components/schemas/Team"
       security:
       - basicAuth: []
-      - jwt token: []
+      - jwtBearer: []
   /api/v1/teams/{id}:
     get:
       summary: Return a team detail
