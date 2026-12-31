@@ -1,5 +1,6 @@
 package io.github.yuokada.sample.api;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import io.github.yuokada.sample.api.model.PlayerValidationError;
 import io.github.yuokada.sample.api.model.PlayerValidationRequest;
 import jakarta.inject.Inject;
@@ -36,12 +37,17 @@ public class PlayerValidationResource {
     @APIResponse(responseCode = "400", description = "Invalid input. A readable JSON body gets the error below; malformed JSON uses Quarkus error handling.",
         content = @Content(mediaType = MediaType.APPLICATION_JSON,
             schema = @Schema(implementation = PlayerValidationError.class)))
-    public Response validate(PlayerValidationRequest request) {
-        if (request == null) {
+    public Response validate(JsonNode body) {
+        if (body == null || !body.isObject()) {
             return invalid(List.of("body"));
         }
+        JsonNode name = body.path("name");
+        if (!name.isTextual() || name.textValue().codePoints()
+            .allMatch(character -> Character.isWhitespace(character) || Character.isSpaceChar(character))) {
+            return invalid(List.of("name"));
+        }
 
-        List<String> fields = validator.validate(request).stream()
+        List<String> fields = validator.validate(new PlayerValidationRequest(name.textValue())).stream()
             .map(violation -> violation.getPropertyPath().toString())
             .distinct()
             .sorted()

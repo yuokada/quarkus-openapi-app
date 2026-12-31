@@ -29,9 +29,15 @@ class PlayerValidationResourceTest {
 
     @Test
     void rejectsBlankAndOutOfRangeNames() {
-        for (String name : new String[]{"    ", "abc", "a".repeat(65)}) {
+        for (String name : new String[]{"    ", "\u3000".repeat(4), "abc", "a".repeat(65)}) {
             assertViolation(Map.of("name", name), "name");
         }
+    }
+
+    @Test
+    void rejectsNonStringNames() {
+        assertViolation(Map.of("name", true), "name");
+        assertViolation(Map.of("name", 1234), "name");
     }
 
     @Test
