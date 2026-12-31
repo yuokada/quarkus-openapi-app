@@ -46,6 +46,26 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Player json overview"
+  /v1/api/players/validate:
+    post:
+      tags:
+      - Player Validation Resource
+      summary: Validate a player name without saving it
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerValidationRequest"
+        required: true
+      responses:
+        "204":
+          description: The player name is valid
+        "400":
+          description: Invalid input. Malformed JSON uses Quarkus error handling.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerValidationError"
   /v1/api/players/{id}:
     get:
       tags:
@@ -164,3 +184,22 @@ components:
           maximum: 150
           minimum: 20
           type: number
+    PlayerValidationError:
+      type: object
+      properties:
+        error:
+          type: string
+        fields:
+          type: array
+          items:
+            type: string
+    PlayerValidationRequest:
+      required:
+      - name
+      type: object
+      properties:
+        name:
+          maxLength: 64
+          minLength: 4
+          pattern: \S
+          type: string
