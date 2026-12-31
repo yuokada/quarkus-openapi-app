@@ -8,7 +8,6 @@ import jakarta.ws.rs.core.Response;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import org.eclipse.microprofile.openapi.annotations.enums.SecuritySchemeIn;
 import org.eclipse.microprofile.openapi.annotations.enums.SecuritySchemeType;
 import org.eclipse.microprofile.openapi.annotations.security.SecurityScheme;
 import org.eclipse.microprofile.openapi.annotations.security.SecuritySchemes;
@@ -23,8 +22,7 @@ import org.eclipse.microprofile.openapi.annotations.security.SecuritySchemes;
       scheme = "basic"),
   @SecurityScheme(
       securitySchemeName = "jwt token",
-      type = SecuritySchemeType.APIKEY,
-      in = SecuritySchemeIn.HEADER,
+      type = SecuritySchemeType.HTTP,
       scheme = "bearer",
       bearerFormat = "jwt")
 })

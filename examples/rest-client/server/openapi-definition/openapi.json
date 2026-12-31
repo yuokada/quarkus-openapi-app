@@ -31,8 +31,7 @@
         "scheme" : "basic"
       },
       "jwt token" : {
-        "type" : "apiKey",
-        "in" : "header",
+        "type" : "http",
         "scheme" : "bearer",
         "bearerFormat" : "jwt"
       }
