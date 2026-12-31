@@ -42,9 +42,20 @@ terminal. The command calls `GET /api/v1/teams` and prints the teams as JSON.
 java -jar client/target/quarkus-app/quarkus-run.jar
 ```
 
-Run the same JAR with `--help` to see the command usage. To use a different
-server, set `-Dquarkus.rest-client.bms-api.url=http://localhost:9999` before
-`-jar`.
+The package step creates two JAR files. To launch the CLI, use the Quarkus
+launcher at `client/target/quarkus-app/quarkus-run.jar` and keep its
+`quarkus-app/` directory intact. The Maven artifact
+`client/target/client-1.0-SNAPSHOT.jar` contains the module's classes. Running
+it directly with `java -jar` produces the `no main manifest attribute` error.
+
+To check the launcher without starting the server, run:
+
+```sh
+java -jar client/target/quarkus-app/quarkus-run.jar --help
+```
+
+To use a different server, set
+`-Dquarkus.rest-client.bms-api.url=http://localhost:9999` before `-jar`.
 
 ## Update the OpenAPI contract
 
