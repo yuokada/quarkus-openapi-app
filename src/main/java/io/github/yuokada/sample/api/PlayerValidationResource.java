@@ -33,7 +33,7 @@ public class PlayerValidationResource {
     @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_JSON,
         schema = @Schema(implementation = PlayerValidationRequest.class)))
     @APIResponse(responseCode = "204", description = "The player name is valid")
-    @APIResponse(responseCode = "400", description = "Invalid player name or unreadable JSON",
+    @APIResponse(responseCode = "400", description = "Invalid input. A readable JSON body gets the error below; malformed JSON uses Quarkus error handling.",
         content = @Content(mediaType = MediaType.APPLICATION_JSON,
             schema = @Schema(implementation = PlayerValidationError.class)))
     public Response validate(PlayerValidationRequest request) {
