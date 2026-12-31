@@ -13,9 +13,15 @@ reformat_java_files:
 
 # OpenAPI
 OPENAPI_URL ?= http://localhost:8888/q/openapi?format=yaml
-OPENAPI_FILE := server/openapi-definition/openapi.yaml
+OPENAPI_DIR := server/openapi-definition
+OPENAPI_FILE := $(OPENAPI_DIR)/openapi.yaml
+GENERATED_OPENAPI_DIR := server/target/openapi
 
-.PHONY: download_openapi_yaml
+.PHONY: update_openapi download_openapi_yaml
+update_openapi:
+	./mvnw -B -pl server package
+	cp "$(GENERATED_OPENAPI_DIR)/openapi.yaml" "$(GENERATED_OPENAPI_DIR)/openapi.json" "$(OPENAPI_DIR)/"
+
 download_openapi_yaml:
 	@set -eu; \
 	tmp=$$(mktemp "$(OPENAPI_FILE).XXXXXX"); \

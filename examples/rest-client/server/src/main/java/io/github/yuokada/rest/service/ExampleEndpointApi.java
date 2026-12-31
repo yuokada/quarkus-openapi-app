@@ -50,6 +50,7 @@ public interface ExampleEndpointApi {
     @GET
     @Path("/teams")
     @Operation(
+        operationId = "listTeams",
         summary = "Return a list of teams",
         description = "Return a list of teams"
     )

@@ -1,9 +1,17 @@
 # Quarkus OpenAPI REST client example
 
-This standalone Maven project has a Quarkus REST server and a client module.
-The client module generates a MicroProfile REST client from the server's
-OpenAPI YAML. It also contains a hand-written REST client for a separate mock
-service.
+This standalone Maven reactor builds two Quarkus applications. Each module
+can also be built on its own from the reactor with `-pl`.
+
+| Project | Responsibility |
+| --- | --- |
+| `pom.xml` | Lists the modules and manages shared versions and build settings |
+| `server` | Serves sample baseball teams and players over HTTP and publishes its OpenAPI document |
+| `client` | Generates a MicroProfile REST client from the checked-in OpenAPI YAML and calls it from the `teams` command |
+
+The applications share an HTTP contract. The `client` POM has no dependency
+on the `server` JAR, so generating and testing the client requires neither a
+server build nor a running server.
 
 Run the following commands from `examples/rest-client/`. The example targets
 Java 17, and the repository's [mise.toml](../../mise.toml) selects Temurin 17.
@@ -20,26 +28,43 @@ and OpenAPI endpoint, and the client tests start a local HTTP fixture. Both
 test suites use ephemeral ports and require no database, Docker, or external
 mock service.
 
-## Run the server and regenerate the client
+## Run the server and client
 
 ```sh
 ./mvnw quarkus:dev -pl server
 ```
 
-With the server running on port 8888, use a second terminal to fetch the schema
-and generate the client.
+With the server running on port 8888, build and run the client from a second
+terminal. The command calls `GET /api/v1/teams` and prints the teams as JSON.
 
 ```sh
-curl -fsS http://localhost:8888/q/openapi
-make download_openapi_yaml
-./mvnw quarkus:generate-code -pl client
+./mvnw -B package -pl client
+java -jar client/target/quarkus-app/quarkus-run.jar
+```
+
+Run the same JAR with `--help` to see the command usage. To use a different
+server, set `-Dquarkus.rest-client.bms-api.url=http://localhost:9999` before
+`-jar`.
+
+## Update the OpenAPI contract
+
+When changing the server API, regenerate the checked-in OpenAPI files and
+check that the client still builds and passes its tests.
+
+```sh
+make update_openapi
+./mvnw -B quarkus:generate-code -pl client
 ./mvnw -B test -pl client
 ```
 
-The generator reads `server/openapi-definition/openapi.yaml` and writes Java
-sources under `client/target/generated-sources/open-api/`. The generated
-client uses the server on port 8888 by default. Set `OPENAPI_URL` when calling
-Make if the schema is served from another URL.
+Server builds write the generated YAML and JSON to `server/target/openapi/`.
+`make update_openapi` copies those files to `server/openapi-definition/` for
+review and commit. The client generator reads only the checked-in YAML and
+writes Java sources under `client/target/generated-sources/open-api/`. The
+`listTeams` operation ID gives the generated method a stable name.
+
+To fetch just the YAML from a running server, use `make download_openapi_yaml`.
+Set `OPENAPI_URL` when calling Make if the document is served at another URL.
 
 ## Run the packaged server
 
@@ -52,8 +77,8 @@ On Java 24 or later, the Maven build applies the JVM option needed by JBoss
 Threads to tests and dev mode. When starting the packaged server directly
 with those JDKs, add `--add-opens=java.base/java.lang=ALL-UNNAMED` before `-jar`.
 
-The hand-written client defaults to the public JSON Server endpoint outside
-tests. Override its URL with
+The separate hand-written client defaults to the public JSON Server endpoint
+outside tests. Override its URL with
 `-Dquarkus.rest-client.my-json-server.url=<url>` when using another endpoint.
 
 To build a container image, pass `-Dquarkus.container-image.build=true`.
