@@ -197,6 +197,7 @@
       "get" : {
         "summary" : "Return a list of teams",
         "description" : "Return a list of teams",
+        "operationId" : "listTeams",
         "tags" : [ "BMS basic API" ],
         "responses" : {
           "200" : {

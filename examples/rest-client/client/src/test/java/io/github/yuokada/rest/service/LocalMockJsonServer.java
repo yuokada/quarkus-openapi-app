@@ -24,8 +24,10 @@ public class LocalMockJsonServer implements QuarkusTestResourceLifecycleManager 
         }
         server.createContext("/", this::handle);
         server.start();
-        return Map.of("quarkus.rest-client.my-json-server.url",
-            "http://127.0.0.1:" + server.getAddress().getPort());
+        String url = "http://127.0.0.1:" + server.getAddress().getPort();
+        return Map.of(
+            "quarkus.rest-client.my-json-server.url", url,
+            "quarkus.rest-client.bms-api.url", url);
     }
 
     @Override
@@ -38,6 +40,9 @@ public class LocalMockJsonServer implements QuarkusTestResourceLifecycleManager 
     private void handle(HttpExchange exchange) throws IOException {
         try {
             String json = switch (exchange.getRequestURI().getPath()) {
+                case "/api/v1/teams" -> """
+                    [{"id":1,"name":"Example team","url_path":"/teams/1","at_bats":3.1}]
+                    """;
                 case "/teams" -> jsonArray(10, LocalMockJsonServer::team);
                 case "/teams/1" -> team(1);
                 case "/games" -> jsonArray(5, LocalMockJsonServer::game);
