@@ -49,6 +49,12 @@ with `{"error":"validation_failed","fields":["name"]}`. A JSON `null` body
 returns the same error with `["body"]` in `fields`. Quarkus handles malformed
 JSON and returns `400`.
 
+## OpenAPI client generation
+
+The [REST client example](examples/rest-client/) contains a separate Quarkus
+server and a Maven client module that generates Java code from its OpenAPI
+definition. Its PostgreSQL setup applies to the example server.
+
 ## Packaging and running the application
 
 The application can be packaged using:
