@@ -19,6 +19,18 @@ tags:
 - name: Demo App stub API
   description: Demo App Common APIs for development
 paths:
+  /hello:
+    get:
+      tags:
+      - Greeting Resource
+      summary: Return a plain-text greeting
+      responses:
+        "200":
+          description: Greeting
+          content:
+            text/plain:
+              schema:
+                type: string
   /v1/api/players:
     get:
       tags:
@@ -121,6 +133,18 @@ paths:
                     minimum: 20
                     type: number
       deprecated: true
+  /version:
+    get:
+      tags:
+      - Greeting Resource
+      summary: Return the configured application version
+      responses:
+        "200":
+          description: Configured application version
+          content:
+            text/plain:
+              schema:
+                type: string
 components:
   schemas:
     Player json overview:
