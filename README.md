@@ -31,6 +31,24 @@ APPLICATION_VERSION=local-example ./mvnw quarkus:dev
 From another terminal, run `curl -fsS http://localhost:8080/version` to see
 `local-example`. Both endpoints return plain text and appear in `/q/openapi`.
 
+## Validate a player name
+
+`POST /v1/api/players/validate` accepts a JSON object with a `name` of 4–64
+characters. The name must contain a non-whitespace character. This example
+validates the input without saving or updating a player.
+
+```sh
+curl -i -H 'Content-Type: application/json' \
+  -d '{"name":"Alice"}' http://localhost:8080/v1/api/players/validate
+curl -i -H 'Content-Type: application/json' \
+  -d '{"name":"abc"}' http://localhost:8080/v1/api/players/validate
+```
+
+The first request returns `204 No Content`. The second returns `400 Bad Request`
+with `{"error":"validation_failed","fields":["name"]}`. A JSON `null` body
+returns the same error with `["body"]` in `fields`. Quarkus handles malformed
+JSON and returns `400`.
+
 ## Packaging and running the application
 
 The application can be packaged using:
